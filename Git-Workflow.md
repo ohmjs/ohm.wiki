@@ -18,7 +18,11 @@ As you develop the feature, it's a good idea to commit your changes frequently. 
 
 To keep your feature branch up-to-date, you'll need to ensure that your local copy of master is up-to-date. If you have a checkout of the main Ohm repository, you can do this using `git pull` from your local master branch. If you have a fork of the repository, see the [GitHub documentation on syncing a fork](https://help.github.com/articles/syncing-a-fork/).
 
-Once your local master branch is up-to-date, you can update your feature branch. There are two ways to do this: you can either use `git rebase master` to re-parent your commits, or you can use `git merge master` to create a new merge commit on your branch. There are advantages and disadvantages to both approaches, but the rebase workflow makes it easier to maintain a clean history.
+Once your local master branch is up-to-date, you can update your feature branch like this:
+
+    git rebase master
+
+This will re-parent your commits onto the tip of the master branch. Some people don't like this, and prefer to use `git merge` instead. There are advantages and disadvantages to both approaches, but the rebase workflow makes it easier to maintain a clean history.
 
 ### Preparing a Pull Request
 
@@ -29,7 +33,10 @@ When you're ready for feedback on your feature, it's time to submit a pull reque
 
 Ideally, a pull request should have a single commit. If there are multiple commits, each one should represent a version that you would be comfortable releasing.
 
-If you need to clean up your history for submitting your pull request, there are several ways to do it:
+If you need to clean up your history for submitting your pull request, the easiest way is:
 
-- If you've been using `git rebase` to keep your feature branch up-to-date, then `git rebase -i master` is an easy way to clean up your commit history. It allows you to combine (or "squash") commits, and edit your commit messages.
-- If you've been using `git merge`, you can create a new branch for your pull request (`git checkout -b my-feature-name-pr master`) and then merge your feature branch into it using `git merge --squash my-feature-name`
+    git rebase -i master
+
+This allows you to combine (or "squash") commits, and edit your previous commit messages. This works best if you've been using `git rebase` to keep your feature branch up-to-date.
+
+If you've been using `git merge` instead of `git rebase`, you can squash your changes by creating a new branch for your pull request (`git checkout -b my-feature-name-pr master`) and then merging your feature branch into it using `git merge --squash my-feature-name`.
